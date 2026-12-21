@@ -13,30 +13,42 @@ export function confirmedSelection(snapshot,state){
  replaceSelection(snapshot.favorites,favorites);
  replaceSelection(snapshot.pins,pins);
 }
-// A session-owned, bounded and deduplicated image queue. Clearing invalidates
-// outstanding requests, prevents late blob URLs leaking, and resolves queued jobs.
-export function createPhotoQueue({fetchBlob,makeURL=blob=>URL.createObjectURL(blob),revoke=url=>URL.revokeObjectURL(url),warm=()=>{},onError=()=>{},limit=3,maxSpeculative=6}){
+// R19.1: visible > nearby > speculative, FIFO inside each class.
+ // A spare request slot is reserved for a newly visible image. Route changes
+ // discard obsolete queued work without invalidating session-owned cached blobs.
+export function createPhotoQueue({fetchBlob,makeURL=blob=>URL.createObjectURL(blob),revoke=url=>URL.revokeObjectURL(url),warm=()=>{},onError=()=>{},limit=4,maxSpeculative=6}){
+ limit=Math.max(1,Math.floor(limit));
  const urls=new Map(),pending=new Map(),jobs=[];let active=0,epoch=0;
- function pump(){while(active<limit&&jobs.length){const job=jobs.shift();if(job.epoch!==epoch){job.resolve(null);continue;}active++;
+ function pump(){while(active<limit&&jobs.length){
+  let index=0;for(let i=1;i<jobs.length;i++)if(jobs[i].priority<jobs[index].priority)index=i;
+  const job=jobs[index];if(job.priority>0&&active>=Math.max(1,limit-1))break;
+  jobs.splice(index,1);if(job.epoch!==epoch){job.resolve(null);continue;}active++;
   Promise.resolve().then(()=>fetchBlob(job.path)).then(blob=>{
    if(job.epoch!==epoch)return null;
    const url=makeURL(blob);urls.set(job.path,url);
-   // Do not revoke displayed URLs during this session; the cap is applied to queued speculative loads.
    try{warm(url)}catch{}
    return url;
-  }).catch(e=>{if(job.epoch===epoch)onError(e);return null}).then(url=>job.resolve(url)).finally(()=>{
-   if(pending.get(job.path)===job)pending.delete(job.path);active--;pump();
+  }).catch(e=>{if(job.epoch===epoch){try{onError(e)}catch{}}return null;}).then(url=>{
+   if(pending.get(job.path)===job)pending.delete(job.path);
+   active--;job.resolve(job.epoch===epoch?url:null);pump();
   });
  }}
- function request(path,{speculative=false}={}){
+ function request(path,{speculative=false,priority=speculative?2:0}={}){
   if(!path)return Promise.resolve(null);
   if(urls.has(path))return Promise.resolve(urls.get(path));
-  if(pending.has(path)){const job=pending.get(path);if(!speculative&&jobs.includes(job)){jobs.splice(jobs.indexOf(job),1);jobs.unshift(job);}return job.promise;}
-  if(speculative&&jobs.length>=maxSpeculative)return Promise.resolve(null);
-  let resolve;const promise=new Promise(r=>resolve=r),job={path,epoch,promise,resolve};pending.set(path,job);if(speculative)jobs.push(job);else jobs.unshift(job);pump();return promise;
+  priority=priority===0?0:priority===1?1:2;
+  if(pending.has(path)){const job=pending.get(path);if(priority<job.priority){job.priority=priority;pump();}return job.promise;}
+  if(priority===2&&jobs.filter(j=>j.priority===2).length>=maxSpeculative)return Promise.resolve(null);
+  let resolve;const promise=new Promise(r=>resolve=r),job={path,epoch,promise,resolve,priority};pending.set(path,job);jobs.push(job);pump();return promise;
  }
- function clear(){epoch++;for(const url of urls.values())revoke(url);urls.clear();for(const job of jobs.splice(0))job.resolve(null);pending.clear();}
- return {urls,request,clear};
+ function setQueuedPriority(path,priority){const job=pending.get(path);if(!job||!jobs.includes(job))return false;job.priority=priority===0?0:priority===1?1:2;pump();return true;}
+ function cancelQueued(){for(const job of jobs.splice(0)){if(pending.get(job.path)===job)pending.delete(job.path);job.resolve(null);}}
+ function clear(){epoch++;for(const url of urls.values())revoke(url);urls.clear();cancelQueued();pending.clear();}
+ return {urls,request,setQueuedPriority,cancelQueued,clear};
+}
+// The first three illustrated steps can start downloading before the user presses Start.
+export function nextStepPhotos(steps,index=0,count=3){
+ return steps.slice(Math.max(0,index),Math.max(0,index)+count).filter(s=>s.hasPhoto!==false&&s.photo).map(s=>s.photo);
 }
 export function visibleNotice(value){
  const t=String(value||'');
