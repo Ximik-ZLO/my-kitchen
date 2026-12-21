@@ -1,0 +1,6 @@
+import {detailEl,detailIcon} from './detail-ui.js';
+export function renderTips(root,tips,onBack){
+ root.classList.add('tips-view');const header=detailEl('div','recipe-top'),back=detailEl('button','recipe-back');back.innerHTML=detailIcon('back')+' Назад';back.onclick=onBack;header.append(back);root.append(header,detailEl('h1','','Лайфхаки'));let selected=null;
+ const content=detailEl('section','tips-content');root.append(content);
+ function draw(){content.replaceChildren();if(selected){const t=selected,card=detailEl('article','card');card.append(detailEl('h2','',t.title),detailEl('p','muted',t.description));const steps=detailEl('ol','tips-steps');for(const s of t.steps){const li=detailEl('li');li.append(detailEl('b','',s.title),detailEl('p','',s.text));if(s.tip)li.append(detailEl('small','muted',s.tip));steps.append(li)}card.append(steps);if(t.notes)card.append(detailEl('small','muted',t.notes));const btn=detailEl('button','btn','Все лайфхаки');btn.onclick=()=>{selected=null;draw()};content.append(card,btn);return}if(!tips.length){content.append(detailEl('p','muted','Пока нет лайфхаков.'));return}for(const t of tips){const b=detailEl('button','card tips-card');b.type='button';b.append(detailEl('b','',t.title),detailEl('small','muted',t.description),detailEl('span','lime','Открыть ›'));b.onclick=()=>{selected=t;draw()};content.append(b)}}draw();
+}
