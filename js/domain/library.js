@@ -1,4 +1,4 @@
-import {publishedRecipes,catalogResults,blankFilters,normalize} from './catalog.js?v=2.1.1';
+import {publishedRecipes,catalogResults,blankFilters,normalize} from './catalog.js?v=2.1.2';
 // Local adapter. Nothing here accesses Supabase. All mutations stay in local demo storage.
 export function createLibrary(recipes,storage=null,key='vp-kitchen-r04-demo',onError=()=>{}){
  const known={has:id=>recipes.some(r=>r.id===id)};let raw={},lastRaw=null;try{lastRaw=storage?.getItem(key)??null;raw=JSON.parse(lastRaw||'{}')||{}}catch{}

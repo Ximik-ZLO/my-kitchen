@@ -1,5 +1,5 @@
-import {makeFamilyBackup,inspectFamilyBackup,BACKUP_MAX_FILE} from '../domain/family-backup.js?v=2.1.1';
-import {detailEl,detailSheet,detailEscape} from './detail-ui.js?v=2.1.1';
+import {makeFamilyBackup,inspectFamilyBackup,BACKUP_MAX_FILE} from '../domain/family-backup.js?v=2.1.2';
+import {detailEl,detailSheet,detailEscape} from './detail-ui.js?v=2.1.2';
 const fbError=e=>({conflict:'Данные изменились во время копирования. Повторите после завершения изменений.',format:'Неподдерживаемый или повреждённый файл.',integrity:'Контрольная сумма не совпала. Копию применять нельзя.',too_many:'Превышен размер копии. Попробуйте выгрузку без фотографий или серверное резервирование.',image:'Не удалось получить подтверждённое изображение. Копия с фото не создана.',path:'В рецепте есть неподдерживаемая ссылка на фото. Можно сделать копию без фото.',cancelled:'Операция отменена.',session:'Сессия истекла. Войдите снова.',denied:'Нет доступа к данным.',crypto:'Проверка контрольной суммы требует HTTPS.'}[e?.code]||'Не удалось завершить операцию. Проверьте соединение и повторите.');
 export function renderFamilyBackup(view,{client,signal,onMerge,accountId}){const section=detailEl('section','st-section');section.id='familyBackupPanel';const exportCard=detailEl('div','st-group backup-box'),importCard=detailEl('div','st-group backup-box');
  const say=(tag,cls,t)=>detailEl(tag,cls,t),btn=(label,fn)=>{const b=say('button','btn',label);b.type='button';b.onclick=fn;return b};

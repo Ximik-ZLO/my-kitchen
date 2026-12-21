@@ -1,6 +1,6 @@
-import {openReplacement} from './replacement.js?v=2.1.1';
-import {menuDate,menuWeekStart,menuWeekDays} from '../domain/menu.js?v=2.1.1';
-import {detailEscape,detailIcon,detailSheet} from './detail-ui.js?v=2.1.1';
+import {openReplacement} from './replacement.js?v=2.1.2';
+import {menuDate,menuWeekStart,menuWeekDays} from '../domain/menu.js?v=2.1.2';
+import {detailEscape,detailIcon,detailSheet} from './detail-ui.js?v=2.1.2';
 const menuLabels={breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин'};
 const menuIcons={left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',archive:'M3 3h18v5H3zM5 8v13h14V8m-9 4h4',pot:'M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 12h2m16 0h2M3 7h18m-11-3h4',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',moon:'M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z',dots:'M12 5h.01M12 12h.01M12 19h.01',calendar:'M3 5h18v16H3zM7 2v6m10-6v6M3 11h18',check:'m5 12 4 4L19 6'};
 const menuIcon=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n==='dots'?3:1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${menuIcons[n]||menuIcons.calendar}"/></svg>`;

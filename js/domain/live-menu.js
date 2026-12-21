@@ -1,6 +1,6 @@
-import {menuWarnings} from './live-menu-write.js?v=2.1.1';
-import {menuDate,menuWeekStart,menuWeekDays,menuUses} from './menu.js?v=2.1.1';
-import {isCookingDay} from './calendar.js?v=2.1.1';
+import {menuWarnings} from './live-menu-write.js?v=2.1.2';
+import {menuDate,menuWeekStart,menuWeekDays,menuUses} from './menu.js?v=2.1.2';
+import {isCookingDay} from './calendar.js?v=2.1.2';
 // Read-only projection. A real plan is never reconstructed from the demo or parity.
 export function createLiveMenuStore(snapshot){
  const dateOK=d=>{try{return typeof d==='string'&&menuDate(d)===d}catch{return false}};

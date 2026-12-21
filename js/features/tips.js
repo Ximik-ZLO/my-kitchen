@@ -1,4 +1,4 @@
-import {detailEl,detailIcon} from './detail-ui.js?v=2.1.1';
+import {detailEl,detailIcon} from './detail-ui.js?v=2.1.2';
 export function renderTips(root,tips,onBack){
  root.classList.add('tips-view');const header=detailEl('div','recipe-top'),back=detailEl('button','recipe-back');back.innerHTML=detailIcon('back')+' Назад';back.onclick=onBack;header.append(back);root.append(header,detailEl('h1','','Лайфхаки'));let selected=null;
  const content=detailEl('section','tips-content');root.append(content);

@@ -1,7 +1,7 @@
-import {scaleIngredient} from './portions.js?v=2.1.1';
-import {recipeQuantity} from './library.js?v=2.1.1';
-import {sameRevision} from './revision.js?v=2.1.1';
-import {productFamilyRules,productPreferenceRules} from './products.js?v=2.1.1';
+import {scaleIngredient} from './portions.js?v=2.1.2';
+import {recipeQuantity} from './library.js?v=2.1.2';
+import {sameRevision} from './revision.js?v=2.1.2';
+import {productFamilyRules,productPreferenceRules} from './products.js?v=2.1.2';
 // Recipe-specific advice only. No fallback by title, no automatic changes
 // to the recipe, pantry, timers, menu, or persisted preferences.
 const guideText=(x,max=1000)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;

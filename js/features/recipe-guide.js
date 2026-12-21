@@ -1,8 +1,8 @@
-import {executableVariants} from '../domain/working-recipe.js?v=2.1.1';
-import {portionLimits} from '../domain/portions.js?v=2.1.1';
-import {recipeQuantity} from '../domain/library.js?v=2.1.1';
-import {recipeStorageLinked,recipeStorageAdvice,recipeStoragePeriod,guideSourceURL} from '../domain/recipe-guide.js?v=2.1.1';
-import {detailEscape,detailSheet} from './detail-ui.js?v=2.1.1';
+import {executableVariants} from '../domain/working-recipe.js?v=2.1.2';
+import {portionLimits} from '../domain/portions.js?v=2.1.2';
+import {recipeQuantity} from '../domain/library.js?v=2.1.2';
+import {recipeStorageLinked,recipeStorageAdvice,recipeStoragePeriod,guideSourceURL} from '../domain/recipe-guide.js?v=2.1.2';
+import {detailEscape,detailSheet} from './detail-ui.js?v=2.1.2';
 const guideEsc=detailEscape;
 const guideEmptyStorage='<p>Срок хранения не установлен.</p>';
 export function guideStorageHTML(advice){

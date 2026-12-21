@@ -1,4 +1,4 @@
-import {validPreferenceList,validPreference,preferenceOverlap,samePreference} from './settings.js?v=2.1.1';
+import {validPreferenceList,validPreference,preferenceOverlap,samePreference} from './settings.js?v=2.1.2';
 // Local-only cooking state; one active session and immutable completion events.
 export function timerRemaining(t,now=Date.now()){return Math.max(0,t.status==='running'?Math.ceil((t.end-now)/1000):t.remaining)}
 export function newTimer(spec){return {duration:spec.minSeconds,remaining:spec.minSeconds,end:null,status:'idle'}}

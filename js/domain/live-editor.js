@@ -1,6 +1,6 @@
-import {editorConvert,editorResetReview,editorValidate,editorDuplicate,editorFresh,editorSafePhoto,editorCategories} from './editor.js?v=2.1.1';
-import {normalize} from './catalog.js?v=2.1.1';
-import {safeRecipeId,safeStoragePath} from '../data/supabase-read.js?v=2.1.1';
+import {editorConvert,editorResetReview,editorValidate,editorDuplicate,editorFresh,editorSafePhoto,editorCategories} from './editor.js?v=2.1.2';
+import {normalize} from './catalog.js?v=2.1.2';
+import {safeRecipeId,safeStoragePath} from '../data/supabase-read.js?v=2.1.2';
 const copy=structuredClone;
 export function recipeRecords(rows){return rows.map(row=>{try{return editorConvert({...row.data,id:row.id,title:row.data?.title||row.title},row.data.schema_version===3?'v3':'v2')}catch{return {id:row.id,title:row.title,ingredients:[]}}})}
 export function draftRecords(rows){return rows.filter(r=>r.is_draft===true&&r.published===false&&r.deleted_at===null&&r.data?.r14_draft===true).map(row=>({recipe:copy(row.data),sourceId:null}))}

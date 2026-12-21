@@ -1,7 +1,7 @@
-import {sameRevision} from './revision.js?v=2.1.1';
+import {sameRevision} from './revision.js?v=2.1.2';
 // R16.2: a linked session belongs to one exact server batch, never just a recipe.
-import {menuWeekStart} from './menu.js?v=2.1.1';
-import {cookingUuid} from './live-cooking.js?v=2.1.1';
+import {menuWeekStart} from './menu.js?v=2.1.2';
+import {cookingUuid} from './live-cooking.js?v=2.1.2';
 export function linkedBatch(raw,context,recipe,detail,today){
  if(context?.kind!=='batch'||raw?.menuWritable!==true||!cookingUuid(context.batchId)||!recipe||!detail)return null;
  const b=raw.cooking_batches?.find(x=>x.id===context.batchId);

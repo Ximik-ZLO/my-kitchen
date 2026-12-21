@@ -49,3 +49,12 @@ html,body.read-live,body.read-live *{touch-action:manipulation}
 }
 .light .shell:has(>#view>#today)>.nav{background:#f7f5f0}
 .shell:has(>#view>#today)>.nav a{min-height:44px;justify-content:center}
+
+/* R21.2: only three session cards mounted at once, with explicit close actions. */
+.home-resumes{display:grid;gap:12px;min-width:0}
+.home-resume-controls{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.home-resume-controls .home-resume-action{flex:1 1 155px;min-height:44px}
+.home-resume-close,.close-cooking{min-height:44px;color:#ffb8ad;border:1px solid #81554c;background:transparent}
+.light .home-resume-close,.light .close-cooking{color:#a12d22;border-color:#c9a29b;background:transparent}
+.home-resume-pages{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-resume-pages button{min-height:44px}

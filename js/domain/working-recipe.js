@@ -1,6 +1,6 @@
-import {scaleRecipeDetail,validPortionTarget,portionLimits} from './portions.js?v=2.1.1';
-import {sameRevision} from './revision.js?v=2.1.1';
-import {productFamilyRules,productPreferenceRules} from './products.js?v=2.1.1';
+import {scaleRecipeDetail,validPortionTarget,portionLimits} from './portions.js?v=2.1.2';
+import {sameRevision} from './revision.js?v=2.1.2';
+import {productFamilyRules,productPreferenceRules} from './products.js?v=2.1.2';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const str=(x,n=1200)=>typeof x==='string'&&x.length<=n;

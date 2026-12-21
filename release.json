@@ -1,6 +1,6 @@
 {
-  "version": "2.1.1",
-  "release": "R21.1-home-sticky-nav",
+  "version": "2.1.2",
+  "release": "R21.2-session-close",
   "mode": "family-limited",
   "automatic_menu": false,
   "editor": false
