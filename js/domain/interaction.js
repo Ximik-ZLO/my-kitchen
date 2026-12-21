@@ -16,26 +16,27 @@ export function confirmedSelection(snapshot,state){
 // R19.1: visible > nearby > speculative, FIFO inside each class.
  // A spare request slot is reserved for a newly visible image. Route changes
  // discard obsolete queued work without invalidating session-owned cached blobs.
-export function createPhotoQueue({fetchBlob,makeURL=blob=>URL.createObjectURL(blob),revoke=url=>URL.revokeObjectURL(url),warm=()=>{},onError=()=>{},limit=4,maxSpeculative=6}){
+export function createPhotoQueue({fetchBlob,makeURL=blob=>URL.createObjectURL(blob),revoke=url=>URL.revokeObjectURL(url),warm=()=>{},onError=()=>{},limit=4,maxSpeculative=6,maxEntries=48,maxBytes=48*1024*1024}){
  limit=Math.max(1,Math.floor(limit));
- const urls=new Map(),pending=new Map(),jobs=[];let active=0,epoch=0;
+ const urls=new Map(),sizes=new Map(),pending=new Map(),jobs=[];let bytes=0;let active=0,epoch=0;
  function pump(){while(active<limit&&jobs.length){
   let index=0;for(let i=1;i<jobs.length;i++)if(jobs[i].priority<jobs[index].priority)index=i;
   const job=jobs[index];if(job.priority>0&&active>=Math.max(1,limit-1))break;
   jobs.splice(index,1);if(job.epoch!==epoch){job.resolve(null);continue;}active++;
   Promise.resolve().then(()=>fetchBlob(job.path)).then(blob=>{
    if(job.epoch!==epoch)return null;
-   const url=makeURL(blob);urls.set(job.path,url);
-   try{warm(url)}catch{}
+   const url=makeURL(blob);urls.set(job.path,url);const size=Number.isFinite(blob?.size)?blob.size:0;sizes.set(job.path,size);bytes+=size;
+   if(job.priority>0)try{warm(url)}catch{}
    return url;
   }).catch(e=>{if(job.epoch===epoch){try{onError(e)}catch{}}return null;}).then(url=>{
    if(pending.get(job.path)===job)pending.delete(job.path);
    active--;job.resolve(job.epoch===epoch?url:null);pump();
   });
  }}
+ function cached(path){if(!urls.has(path))return null;const url=urls.get(path);urls.delete(path);urls.set(path,url);return url;}
  function request(path,{speculative=false,priority=speculative?2:0}={}){
   if(!path)return Promise.resolve(null);
-  if(urls.has(path))return Promise.resolve(urls.get(path));
+  if(urls.has(path))return Promise.resolve(cached(path));
   priority=priority===0?0:priority===1?1:2;
   if(pending.has(path)){const job=pending.get(path);if(priority<job.priority){job.priority=priority;pump();}return job.promise;}
   if(priority===2&&jobs.filter(j=>j.priority===2).length>=maxSpeculative)return Promise.resolve(null);
@@ -43,8 +44,11 @@ export function createPhotoQueue({fetchBlob,makeURL=blob=>URL.createObjectURL(bl
  }
  function setQueuedPriority(path,priority){const job=pending.get(path);if(!job||!jobs.includes(job))return false;job.priority=priority===0?0:priority===1?1:2;pump();return true;}
  function cancelQueued(){for(const job of jobs.splice(0)){if(pending.get(job.path)===job)pending.delete(job.path);job.resolve(null);}}
- function clear(){epoch++;for(const url of urls.values())revoke(url);urls.clear();cancelQueued();pending.clear();}
- return {urls,request,setQueuedPriority,cancelQueued,clear};
+ // Only prune URLs not used by current DOM. Live images must remain valid.
+ function prune(protectedURLs=new Set()){for(const [path,url] of urls){if(urls.size<=maxEntries&&bytes<=maxBytes)break;if(protectedURLs.has(url))continue;urls.delete(path);bytes-=sizes.get(path)||0;sizes.delete(path);revoke(url);}}
+ function stats(){return {entries:urls.size,bytes,active,queued:jobs.length};}
+ function clear(){epoch++;for(const url of urls.values())revoke(url);urls.clear();sizes.clear();bytes=0;cancelQueued();pending.clear();}
+ return {urls,cached,request,setQueuedPriority,cancelQueued,prune,stats,clear};
 }
 // The first three illustrated steps can start downloading before the user presses Start.
 export function nextStepPhotos(steps,index=0,count=3){

@@ -81,7 +81,7 @@ function productOwnedNames(registry,owned){
 }
 const productHasEquipment=(r,names)=>Array.isArray(r.equipment)&&r.equipment.every(n=>names.has(productSpelling(n)));
 export function productEquipmentOK(r,registry,owned){return productHasEquipment(r,productOwnedNames(registry,owned));}
-export function createProductState(){return {selected:new Set(),query:'',mode:'any',group:'',more:false,baseOn:true,baseOpen:false,skip:new Set(),scroll:0};}
+export function createProductState(){return {selected:new Set(),query:'',mode:'any',group:'',more:false,baseOn:true,baseOpen:false,skip:new Set(),scroll:0,page:0};}
 export function toggleProductSelection(state,k){
  if(state.selected.has(k)){state.selected.delete(k);if(state.baseOn&&basicSet.has(k))state.skip.add(k);}
  else{state.selected.add(k);if(basicSet.has(k))state.skip.delete(k);}

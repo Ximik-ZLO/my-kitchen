@@ -1,3 +1,4 @@
+import {recipePage} from '../domain/catalog.js';
 import {productLabel,productBasics,createProductSearch,createProductMatcher,productQuick,productRegistryFor,toggleProductSelection,toggleProductBase,productBasePresent} from '../domain/products.js';
 import {detailEscape} from './detail-ui.js';
 const prPaths={back:'M19 12H5m7-7-7 7 7 7',search:'M10 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm5-1 5 5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',down:'m6 9 6 6 6-6',right:'m9 18 6-6-6-6',check:'m5 12 4 4 10-10',pot:'M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 12h2m16 0h2M3 7h18m-11-3h4'};
@@ -5,7 +6,7 @@ const prIcon=n=>`<svg class="pr-icon" viewBox="0 0 24 24" fill="none" stroke="cu
 export function renderProducts(root,{state,recipes,details,registry,owned,prefs,ingredients=[],onRecipe,onBack,onSettings}){
  const esc=detailEscape,section=document.createElement('section');section.id='productsView';root.replaceChildren(section);
  const catalog=productRegistryFor(recipes,details,ingredients),label=k=>catalog.names.get(k)||productLabel(k),quick=productQuick(recipes,details,catalog.names),groups=Object.entries(catalog.groups),cards=new Map(),find=createProductSearch(catalog),calculate=createProductMatcher(recipes,details,registry,owned,prefs);
- section.innerHTML=`<div class="pr-head"><button type="button" class="pr-back" id="prBack" aria-label="Назад">${prIcon('back')}</button><h1>Из продуктов</h1></div><div class="pr-search">${prIcon('search')}<input type="search" id="prSearch" aria-label="Найти продукт" placeholder="Что есть дома?" maxlength="100"><button type="button" id="prSearchClear" aria-label="Очистить поиск" hidden>${prIcon('x')}</button></div><div class="pr-picker" id="prPicker"></div><section class="pr-results" id="prResults"><h2>Что приготовить</h2><div class="pr-modes" id="prModes"></div><div class="pr-result-list" id="prResultList"></div><div id="prEmpty"></div><div id="prLimits"></div><div id="prBasics"></div><p class="pr-hint">Учитываются виды продуктов, не их количество.</p></section>`;
+ section.innerHTML=`<div class="pr-head"><button type="button" class="pr-back" id="prBack" aria-label="Назад">${prIcon('back')}</button><h1>Из продуктов</h1></div><div class="pr-search">${prIcon('search')}<input type="search" id="prSearch" aria-label="Найти продукт" placeholder="Что есть дома?" maxlength="100"><button type="button" id="prSearchClear" aria-label="Очистить поиск" hidden>${prIcon('x')}</button></div><div class="pr-picker" id="prPicker"></div><section class="pr-results" id="prResults"><h2>Что приготовить</h2><div class="pr-modes" id="prModes"></div><div class="pr-result-list" id="prResultList"></div><div class="catalog-pager" id="prPager" hidden></div><div id="prEmpty"></div><div id="prLimits"></div><div id="prBasics"></div><p class="pr-hint">Учитываются виды продуктов, не их количество.</p></section>`;
  const $=s=>section.querySelector(s),search=$('#prSearch');search.value=state.query;
  const htmlCache=new WeakMap();
  function updateHTML(selector,html){const node=$(selector);if(htmlCache.get(node)!==html){node.innerHTML=html;htmlCache.set(node,html);}}
@@ -39,13 +40,14 @@ export function renderProducts(root,{state,recipes,details,registry,owned,prefs,
    if(list.children[index]!==b)list.insertBefore(b,list.children[index]||null);
   }
  }
- let calc=calculate(state),lastCalc=null,lastMode=null;
+ let calc=calculate(state),lastCalc=null,lastMode=null,lastPage=null;
  function drawPicker(){const rows=calc.modes[state.mode]||calc.modes.any;$('#prSearchClear').hidden=!state.query;picker(rows.length);}
  function drawResults(){
-  if(lastCalc===calc&&lastMode===state.mode)return;
+  if(lastCalc===calc&&lastMode===state.mode&&lastPage===state.page)return;
   lastCalc=calc;lastMode=state.mode;const rows=calc.modes[state.mode]||calc.modes.any;
   updateHTML('#prModes', [['all','Всё есть'],['near','Не хватает 1–2'],['any','Все варианты']].map(([m,l])=>`<button type="button" class="pr-mode${m===state.mode?' on':''}" data-pr-mode="${m}" aria-pressed="${m===state.mode}">${l}<small>${calc.modes[m].length}</small></button>`).join(''));
-  resultCards(rows);
+  const page=recipePage(rows,state.page);state.page=page.page;lastPage=page.page;resultCards(page.rows);
+  $('#prPager').hidden=page.pages===1;updateHTML('#prPager',page.pages===1?'':`<button type="button" class="btn" data-pr-page="-1" aria-label="Предыдущая страница" ${page.page===0?'disabled':''}>←</button><small>${page.first}–${page.last} из ${page.total}</small><button type="button" class="btn" data-pr-page="1" aria-label="Следующая страница" ${page.page+1>=page.pages?'disabled':''}>→</button>`);
   updateHTML('#prEmpty',rows.length?'':`<div class="pr-empty">${prIcon('pot')}<h3>${state.selected.size?'Нет подходящих рецептов':'Выберите продукты'}</h3>${state.selected.size&&state.mode!=='any'?'<button type="button" class="pr-link" data-pr-mode="any">Все варианты ›</button>':''}</div>`);
   const {blockedEquipment,blockedPrefs}=calc;
   updateHTML('#prLimits',(blockedEquipment||blockedPrefs)?`<p class="pr-hint">${[blockedEquipment?'Не показано из-за техники: '+blockedEquipment:'',blockedPrefs?'Из-за семейных ограничений: '+blockedPrefs:''].filter(Boolean).join(' · ')}</p>${blockedEquipment?'<button type="button" class="pr-link" id="prSettings">Моя техника в настройках ›</button>':''}`:'');
@@ -58,17 +60,18 @@ export function renderProducts(root,{state,recipes,details,registry,owned,prefs,
  section.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!section.contains(b))return;
   if(b.id==='prBack'){onBack();return;}
-  if(b.id==='prClear'){state.selected.clear();draw();return;}
+  if(b.id==='prClear'){state.selected.clear();state.page=0;draw();return;}
   if(b.id==='prMore'){state.more=!state.more;keepFocus(drawPicker);return;}
   if(b.id==='prJump'){$('#prResults').scrollIntoView({block:'start'});return;}
   if(b.id==='prSettings'){state.scroll=window.scrollY;onSettings();return;}
   if(b.id==='prOpenBase'){state.baseOpen=true;drawBasics();$('#prBaseLink').scrollIntoView({block:'center'});return;}
   if(b.id==='prBaseLink'){state.baseOpen=!state.baseOpen;drawBasics();$('#prBaseLink').focus({preventScroll:true});return;}
-  if(b.id==='prBaseToggle'){state.baseOn=!state.baseOn;draw();return;}
-  if('prChip' in b.dataset){const k=b.dataset.prChip;if(!catalog.names.has(k))return;toggleProductSelection(state,k);draw();return;}
-  if('prBase' in b.dataset){const k=b.dataset.prBase;if(!productBasics.includes(k))return;toggleProductBase(state,k);draw();return;}
+  if(b.id==='prBaseToggle'){state.baseOn=!state.baseOn;state.page=0;draw();return;}
+  if('prChip' in b.dataset){const k=b.dataset.prChip;if(!catalog.names.has(k))return;toggleProductSelection(state,k);state.page=0;draw();return;}
+  if('prBase' in b.dataset){const k=b.dataset.prBase;if(!productBasics.includes(k))return;toggleProductBase(state,k);state.page=0;draw();return;}
   if('prGroup' in b.dataset){const g=groups[+b.dataset.prGroup]?.[0];if(g){state.group=state.group===g?'':g;keepFocus(drawPicker);}return;}
-  if('prMode' in b.dataset&&['all','near','any'].includes(b.dataset.prMode)){state.mode=b.dataset.prMode;draw();$('#prResults').scrollIntoView({block:'start'});}
+  if('prPage' in b.dataset&&['-1','1'].includes(b.dataset.prPage)){state.page=recipePage(calc.modes[state.mode]||calc.modes.any,(state.page||0)+Number(b.dataset.prPage)).page;draw();$('#prResults').scrollIntoView({block:'start'});return;}
+  if('prMode' in b.dataset&&['all','near','any'].includes(b.dataset.prMode)){state.mode=b.dataset.prMode;state.page=0;draw();$('#prResults').scrollIntoView({block:'start'});}
  });
  draw();
 }

@@ -265,3 +265,5 @@
 .shell:has(.catalog-view)>.nav a{min-height:44px}
 @media(max-width:350px){.shell:has(.catalog-view){padding-inline:12px}.catalog-view .heading{flex-wrap:wrap}.catalog-view .tile .body{padding-inline:8px}.catalog-view .tile .body>b{font-size:13px}.catalog-view .equip .fopt{font-size:10px}.catalog-view .cats.expanded .cat{height:94px}.catalog-view .cats.expanded .cat img{height:57px}.catalog-view .cats.expanded .cat span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.catalog-view *{transition:none!important}}
+
+.catalog-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.catalog-pager[hidden]{display:none}.catalog-pager button{min-width:44px}.catalog-pager small{font-variant-numeric:tabular-nums}
