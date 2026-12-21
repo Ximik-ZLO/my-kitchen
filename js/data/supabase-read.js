@@ -59,7 +59,6 @@ export function createKitchenReadClient({fetchImpl=globalThis.fetch,now=()=>Date
   check(await getRecipe());
   async function guidePages(table,filters){const all=[];for(let offset=0;offset<10000;offset+=100){const batch=await get(table,{...filters,limit:'100',offset:String(offset)});if(batch.length>100)throw new KitchenReadError('format');all.push(...batch);if(batch.length<100)return all;}throw new KitchenReadError('too_many');}
   const substitutions=await guidePages('ingredient_substitutions',{select:'id,recipe_id,original_id,replacement_id,level,rule,reviewed,source_note',recipe_id:'eq.'+id,reviewed:'eq.true',order:'id'});
-  if(!substitutions.length){check(await getRecipe());return {substitutions:[],ingredients:[],preferences:[]};}
   const [ingredients,preferences]=await Promise.all([guidePages('ingredients',{select:'id,name,aliases',order:'id'}),guidePages('ingredient_preferences',{select:'ingredient_id,person,preference,notes',order:'ingredient_id,person'})]);
   check(await getRecipe());return {substitutions,ingredients,preferences};
  }

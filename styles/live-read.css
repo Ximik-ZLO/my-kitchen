@@ -34,7 +34,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 @media(max-width:600px){.read-live input,.read-live select,.read-live textarea{font-size:16px!important;max-width:100%}.read-live .shell{padding-inline:12px}}
 @media(max-width:350px){.read-live #auth12 .ed-block{padding:18px 14px}.read-live header{gap:7px}.read-live header b{font-size:18px;padding-left:8px}.read-live .nav a{font-size:10px}.read-live .tile .body{padding:8px}.read-live .tile .body b{overflow-wrap:anywhere}}
 /* Double-tap zoom is unnecessary on application surfaces; pinch remains available. */
-html:has(body.read-live),body.read-live{touch-action:manipulation}
+html,body.read-live,body.read-live *{touch-action:manipulation}
 @media(pointer:coarse){.read-live input,.read-live select,.read-live textarea{font-size:16px!important;max-width:100%}}
 
 /* R20.3 data screens */

@@ -1,3 +1,5 @@
+import {scaleIngredient} from './portions.js';
+import {recipeQuantity} from './library.js';
 import {sameRevision} from './revision.js';
 import {productFamilyRules,productPreferenceRules} from './products.js';
 // Recipe-specific advice only. No fallback by title, no automatic changes
@@ -52,7 +54,7 @@ export function recipeSubstitutionAdvice(recipe,detail,rows,ingredients,preferen
   // in every occurrence only for validation; no recipe object is mutated.
   const hypothetical=items.map(i=>i.ingredientId===from.id?{...i,name:to.name,ingredientId:to.id}:i);
   if(productPreferenceRules({ingredients:hypothetical},prefs).some(p=>['exclude','context'].includes(p.mode)))continue;
-  const key=from.id+'\0'+to.id,option={original:from.name,replacement:to.name,level:x.level,from:ratio.from,to:ratio.to,context:r.context,instructions:r.instructions,exclusions:r.exclusions.slice(),source:x.source_note,occurrences:occurrences.length};
+  const key=from.id+'\0'+to.id,option={original:from.name,replacement:to.name,level:x.level,from:ratio.from,to:ratio.to,context:r.context,instructions:r.instructions,exclusions:r.exclusions.slice(),source:x.source_note,occurrences:occurrences.length, quantities:occurrences.map(i=>({original:recipeQuantity(i).text,replacement:recipeQuantity(scaleIngredient(i,ratio.to/ratio.from)).text}))};
   if(conflicts.has(key))continue;if(options.has(key)&&JSON.stringify(options.get(key))!==JSON.stringify(option)){options.delete(key);conflicts.add(key);}else options.set(key,option);
  }
  return [...options.values()].sort((a,b)=>a.level-b.level||a.original.localeCompare(b.original,'ru')||a.replacement.localeCompare(b.replacement,'ru'));

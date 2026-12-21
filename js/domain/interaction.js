@@ -58,3 +58,18 @@ export function visibleNotice(value){
  const t=String(value||'');
  return /^(Сохранено в Supabase|Сохраняем(?: оценку| меню)?[….]*|Готовка и отметка партии сохранены в Supabase\.|Меню сохранено в Supabase\.|Загружен сохранённый прогресс\.|Получен прогресс с другого устройства\.|Прогресс сохранён\.?|Оценка сохранена\.?|Сохранено\.?|Синхронизировано\.?)$/i.test(t)?'':t.replaceAll('Supabase','сервис');
 }
+
+// iOS may still zoom when tapping non-interactive whitespace inside a scroll
+// surface. Only cancel a second stationary background touch, not pinch,
+// scroll, or repeated taps on controls.
+export function installBackgroundDoubleTapGuard(doc){
+ let start=null,last=null;
+ const interactive=t=>!!t?.closest?.('button,a,input,select,textarea,summary,label,[role="button"],[contenteditable="true"]');
+ const reset=()=>{start=null;last=null;};
+ const near=(a,b,n)=>Math.hypot(a.x-b.x,a.y-b.y)<=n;
+ const point=t=>({x:t.clientX,y:t.clientY});
+ doc.addEventListener('touchstart',e=>{if(e.touches.length!==1||interactive(e.target)){reset();return}start={...point(e.touches[0]),at:e.timeStamp};},{passive:true,capture:true});
+ doc.addEventListener('touchmove',e=>{if(e.touches.length!==1||!start||!near(start,point(e.touches[0]),12))reset();},{passive:true,capture:true});
+ doc.addEventListener('touchcancel',reset,{passive:true,capture:true});
+ doc.addEventListener('touchend',e=>{if(!start||e.touches.length||e.changedTouches.length!==1||interactive(e.target)){reset();return}const p={...point(e.changedTouches[0]),at:e.timeStamp};if(!near(start,p,12)||p.at-start.at>250){reset();return}start=null;if(last&&p.at-last.at>=0&&p.at-last.at<330&&near(last,p,28)){if(e.cancelable)e.preventDefault();last=null;}else last=p;},{passive:false,capture:true});
+}
