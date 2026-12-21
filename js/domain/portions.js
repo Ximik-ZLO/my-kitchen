@@ -1,4 +1,4 @@
-import {sameRevision} from './revision.js';
+import {sameRevision} from './revision.js?v=2.1.0';
 // Quantities, never temperature, cooking time, size of an individual piece,
 // or microwave water per separate vessel. Current recipes reviewed by revision.
 const portionRevision='2026-12-06 21:18:56.199664+00';

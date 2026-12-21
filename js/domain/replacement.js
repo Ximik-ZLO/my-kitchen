@@ -1,5 +1,5 @@
-import {menuDate,menuWeekStart} from './menu.js';
-import {productPreferenceRules,productEquipmentOK} from './products.js';
+import {menuDate,menuWeekStart} from './menu.js?v=2.1.0';
+import {productPreferenceRules,productEquipmentOK} from './products.js?v=2.1.0';
 // All evidence must come from the validated recipe records, never from their title.
 export function replacementTarget(store,m){if(m.meal==='breakfast')return {id:'breakfast:'+m.date,date:m.date,recipeId:m.recipeId,portions:2,side:null,uses:[{date:m.date,meal:'breakfast',portions:2}],breakfast:true};return store.batch(m.id||m.batchId);}
 export function replacementBlocked(store,b,today,active){if(!b)return 'Связь с партией не найдена.';if(!b.breakfast&&(store.markStatus(b.id)!=='none'||active?.batchId===b.id))return 'Партия уже приготовлена или готовится. Замена недоступна.';if(b.date<today)return 'Дата приготовления уже прошла. Прошедшие партии не изменяем.';if(b.breakfast&&active?.recipeId===b.recipeId)return 'Рецепт находится в процессе приготовления.';return '';}

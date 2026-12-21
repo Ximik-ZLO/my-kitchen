@@ -1,6 +1,6 @@
-import {normalize,categoryNames} from './catalog.js';
-import {productKey,productNames} from './products.js';
-import {equipmentRegistry} from './equipment.js';
+import {normalize,categoryNames} from './catalog.js?v=2.1.0';
+import {productKey,productNames} from './products.js?v=2.1.0';
+import {equipmentRegistry} from './equipment.js?v=2.1.0';
 export const editorFormat='visualpulse-kitchen-recipes-v3';
 export const editorCategories=['all','breakfast','soups','main','sides','salads','baking','desserts','snacks','porridge','pasta','sauces','drinks','preserves','snack_meals','festive'];
 const edClone=x=>JSON.parse(JSON.stringify(x));

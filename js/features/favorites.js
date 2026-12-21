@@ -1,5 +1,5 @@
-import {createCatalogSearch,blankFilters,recipePage} from '../domain/catalog.js';
-import {validRating} from '../domain/library.js';import {equipmentRegistry} from '../domain/equipment.js';import {icon} from '../app/icons.js';import {detailEl,detailIcon,detailDropdown} from './detail-ui.js';
+import {createCatalogSearch,blankFilters,recipePage} from '../domain/catalog.js?v=2.1.0';
+import {validRating} from '../domain/library.js?v=2.1.0';import {equipmentRegistry} from '../domain/equipment.js?v=2.1.0';import {icon} from '../app/icons.js?v=2.1.0';import {detailEl,detailIcon,detailDropdown} from './detail-ui.js?v=2.1.0';
 const favoriteSorts=[['default','По умолчанию','default'],['time','По времени','clock'],['rating','По оценке','star'],['title','По названию','title']];
 export function createFavoriteState(){return {query:'',sort:'default',scroll:0,page:0}}
 export function renderFavorites(root,{recipes,library,state,signal,openRecipe,readOnly=false}){

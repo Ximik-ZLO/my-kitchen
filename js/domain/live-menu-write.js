@@ -1,6 +1,6 @@
-import {sameRevision} from './revision.js';
+import {sameRevision} from './revision.js?v=2.1.0';
 // R16: use exact server snapshots, never reconstruct expected rows from UI.
-import {menuWeekStart,menuUses} from './menu.js';
+import {menuWeekStart,menuUses} from './menu.js?v=2.1.0';
 const menuWriteUuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const menuWriteFail=()=>{throw Error('Некорректный или устаревший снимок меню. Обновите данные.')};
 export function menuRpcArgs(raw,op){

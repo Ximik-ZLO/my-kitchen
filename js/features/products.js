@@ -1,6 +1,6 @@
-import {recipePage} from '../domain/catalog.js';
-import {productLabel,productBasics,createProductSearch,createProductMatcher,productQuick,productRegistryFor,toggleProductSelection,toggleProductBase,productBasePresent} from '../domain/products.js';
-import {detailEscape} from './detail-ui.js';
+import {recipePage} from '../domain/catalog.js?v=2.1.0';
+import {productLabel,productBasics,createProductSearch,createProductMatcher,productQuick,productRegistryFor,toggleProductSelection,toggleProductBase,productBasePresent} from '../domain/products.js?v=2.1.0';
+import {detailEscape} from './detail-ui.js?v=2.1.0';
 const prPaths={back:'M19 12H5m7-7-7 7 7 7',search:'M10 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm5-1 5 5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',down:'m6 9 6 6 6-6',right:'m9 18 6-6-6-6',check:'m5 12 4 4 10-10',pot:'M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 12h2m16 0h2M3 7h18m-11-3h4'};
 const prIcon=n=>`<svg class="pr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${prPaths[n]||prPaths.right}"/></svg>`;
 export function renderProducts(root,{state,recipes,details,registry,owned,prefs,ingredients=[],onRecipe,onBack,onSettings}){
