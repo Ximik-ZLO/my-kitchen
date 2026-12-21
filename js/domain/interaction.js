@@ -64,7 +64,7 @@ export function visibleNotice(value){
 // scroll, or repeated taps on controls.
 export function installBackgroundDoubleTapGuard(doc){
  let start=null,last=null;
- const interactive=t=>!!t?.closest?.('button,a,input,select,textarea,summary,label,[role="button"],[contenteditable="true"]');
+ const interactive=t=>!!t?.closest?.('button,a,input,select,textarea,summary,label,[role="button"],[role="link"],[role="checkbox"],[role="switch"],[contenteditable]:not([contenteditable="false"])');
  const reset=()=>{start=null;last=null;};
  const near=(a,b,n)=>Math.hypot(a.x-b.x,a.y-b.y)<=n;
  const point=t=>({x:t.clientX,y:t.clientY});
