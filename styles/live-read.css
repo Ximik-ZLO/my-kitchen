@@ -36,3 +36,6 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 /* Double-tap zoom is unnecessary on application surfaces; pinch remains available. */
 html:has(body.read-live),body.read-live{touch-action:manipulation}
 @media(pointer:coarse){.read-live input,.read-live select,.read-live textarea{font-size:16px!important;max-width:100%}}
+
+/* R20.3 data screens */
+.backup-box{display:flex;flex-direction:column;gap:12px;padding:14px}.backup-box h2,.backup-box p{margin:0}.backup-box .btn{text-align:center}.backup-box [hidden]{display:none!important}.backup-box input[type=file]{max-width:100%;font-size:16px}.book-trash-row{display:flex;align-items:center;gap:10px;padding:12px}.book-trash-row img{width:64px;height:60px;border-radius:10px;object-fit:cover}.book-trash-row .st-copy{min-width:0;flex:1;overflow-wrap:anywhere}.book-trash-row .btn{flex-shrink:0}.book-trash-row+.book-trash-row{border-top:1px solid var(--line,#444)}

@@ -1,3 +1,4 @@
+import {readBookTrash} from './book-trash.js';
 import {sameRevision} from './revision.js';
 // R16.3 — conservative client-side draft. PostgreSQL remains authoritative.
 import {menuDate,menuWeekStart,menuWeekDays,menuUses} from './menu.js';
@@ -24,10 +25,11 @@ export function draftWeek(raw,week,{today,events=[],initialDayConfirmed=false,ma
  const excluded=new Set(raw.ingredient_preferences.filter(p=>p.preference==='exclude'||p.preference==='context'||p.preference==='rare'||p.preference==='dislike').map(p=>p.ingredient_id));
  const blockedGroups=new Set(policy.excluded_food_groups);
  const rules=new Map(raw.food_storage_rules.map(r=>[r.id,r.max_refrigerated_hours]));
+ const trash=readBookTrash(raw.state?.preferences);if(trash===null)return plannerFail('Не удалось проверить корзину книги.');const hidden=new Set(trash.map(x=>x.id));
  const allowed=new Map();
  for(const r of plannerArr(raw.recipes)){
   const d=r.data,v=d?.review?.r15,y=d?.yield;
-  if(!r.id||r.published!==true||r.is_draft!==false||r.deleted_at!==null||!Number.isFinite(Date.parse(r.updated_at))||d?.review?.menu_ready!==true||d.review.scaling_ready!==true||v?.composition_reviewed!==true||y?.reviewed!==true||y.unit!=='adult_portion'||![2,4].includes(y.amount))continue;
+  if(!r.id||hidden.has(r.id)||r.published!==true||r.is_draft!==false||r.deleted_at!==null||!Number.isFinite(Date.parse(r.updated_at))||d?.review?.menu_ready!==true||d.review.scaling_ready!==true||v?.composition_reviewed!==true||y?.reviewed!==true||y.unit!=='adult_portion'||![2,4].includes(y.amount))continue;
   if(!Array.isArray(d.ingredients)||!d.ingredients.length||!Array.isArray(d.equipment)||!d.equipment.every(e=>typeof e==='string'&&policy.equipment.includes(e))||!Array.isArray(v.food_groups)||!v.food_groups.length||v.food_groups.some(g=>typeof g!=='string'||!g||['unknown','unreviewed'].includes(g)||blockedGroups.has(g)))continue;
   const ids=[...new Set(d.ingredients.map(i=>i?.ingredient_id))].sort();
   if(ids.some(id=>typeof id!=='string'||!ingredients.has(id)||excluded.has(id))||!plannerSame(ids,v.ingredient_ids))continue;

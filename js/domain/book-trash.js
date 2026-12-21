@@ -1,0 +1,6 @@
+// R20.3: reversible family-book visibility, not SQL recipe deletion.
+export const BOOK_TRASH_KEY='book_trash_v1';
+export const bookId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(id)&&!['__proto__','prototype','constructor'].includes(id);
+export function readBookTrash(preferences){const ns=preferences?.kitchen_v1;if(ns!==undefined&&(!ns||typeof ns!=='object'||Array.isArray(ns)))return null;const rows=ns?.[BOOK_TRASH_KEY];if(rows===undefined)return [];if(!Array.isArray(rows)||rows.length>10000)return null;const seen=new Set();for(const x of rows){if(!x||!bookId(x.id)||typeof x.at!=='string'||!Number.isFinite(Date.parse(x.at))||seen.has(x.id)||Object.keys(x).length!==2)return null;seen.add(x.id);}return rows.map(x=>({id:x.id,at:x.at}));}
+export function visibleBookRecipes(recipes,trash){const ids=new Set((trash||[]).map(x=>x.id));return recipes.filter(r=>!ids.has(r.id));}
+export function bookTrashChange(preferences,id,hide,now=Date.now()){if(!bookId(id)||typeof hide!=='boolean')throw Error('format');const rows=readBookTrash(preferences);if(rows===null)throw Error('format');const exists=rows.some(x=>x.id===id);if(exists===hide)return rows;if(!hide)return rows.filter(x=>x.id!==id);if(rows.length>=10000)throw Error('too_many');return [...rows,{id,at:new Date(now).toISOString()}];}
