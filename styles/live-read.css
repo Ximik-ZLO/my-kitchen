@@ -1,3 +1,38 @@
 .readonly-note{font-size:12px;color:var(--muted,#A7B29F);padding:10px 0;margin:0}.readonly-note strong{color:inherit}.read-action{width:100%;margin:12px 0}.read-list{display:grid;gap:12px}.read-list .card{padding:14px}.read-list p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.read-step-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin:10px 0}.read-status{color:var(--muted,#A7B29F);white-space:pre-wrap}.read-state{padding:20px;display:grid;gap:10px}.read-state h2{margin:0}.read-step-label{font-size:12px;color:var(--muted,#A7B29F)}.read-live button:disabled{opacity:.55;cursor:not-allowed}.read-live .fav[disabled],.read-live .saved-actions button[disabled]{opacity:.85}.read-live #auth12{padding-top:24px}.read-live .recipe-hero{object-fit:cover}.read-live [hidden]{display:none!important}.read-live .nav a{min-width:0}.read-live .read-header-note{margin-top:0}
 .read-live .r13-live-cook #cookView{max-width:480px;padding:0;min-height:0}.read-live .r13-live-cook #cookSyncStatus{margin:0 0 4px}.read-live .r13-live-cook #cookRetry{width:100%;margin-bottom:10px}.read-live .r13-live-cook .ck-header{position:static}.read-live .r13-live-cook .ck-header .ck-iconbtn{flex:none}.read-live .r13-live-cook{padding-bottom:20px}
 .read-live .r13-history-photo{width:80px;height:80px;object-fit:cover;border-radius:12px;float:right;margin-left:10px}.read-live #cookReload{width:100%;margin-bottom:10px}.read-live #cookView .ck-feedback textarea{max-width:100%}
+
+/* R19: mobile controls, stable layouts and simplified login */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.read-live .shell,.read-live .route-content,.read-live .catalog-view,.read-live .r13-live-cook{min-width:0;max-width:100%}
+.read-live button,.read-live a,.read-live input,.read-live select,.read-live textarea,.read-live summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.read-live .catalog-view .cats{touch-action:pan-x pan-y pinch-zoom}
+.read-live .catalog-view .cats.expanded{touch-action:manipulation}
+.read-live .cat-tips .cat-tip-icon{width:64px;height:64px;display:grid;place-items:center;color:#c8ff00}
+.read-live .cat-tips .cat-tip-icon svg{width:34px;height:34px}
+.light.read-live .cat-tips .cat-tip-icon{color:#30653b}
+.read-live .home-rating{display:flex;align-items:center;gap:4px;color:#c8ff00;font-weight:600;white-space:nowrap}
+.read-live .home-rating svg{width:15px;height:15px;fill:currentColor}
+.light.read-live .home-rating{color:#30653b}
+.read-live #ckExit,.read-live #fbClose{background:transparent;color:inherit;border:0;box-shadow:none}
+.read-live #ckExit:active,.read-live #fbClose:active{background:transparent;color:inherit}
+.read-live #auth12{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 32px);max-width:420px;width:100%;padding:22px 0;gap:26px;margin:auto}
+.read-live #auth12 .auth-hero{display:grid;justify-items:center;gap:18px;text-align:center;padding:22px 12px 4px}
+.read-live #auth12 .auth-hero img{width:156px;max-width:75%;height:auto;object-fit:contain}
+.read-live #auth12 .auth-hero h1{font-size:30px;font-weight:750;letter-spacing:-.7px}
+.read-live #auth12 .ed-block{border:1px solid #3a4540;border-radius:22px;padding:24px 20px;gap:20px;box-shadow:0 12px 32px #0002;background:#1b2126}
+.read-live #auth12 .ed-authform{display:grid;gap:15px}
+.read-live #auth12 .ed-field>span,.read-live #auth12 .ed-field>label{font-size:13px;font-weight:600;color:#a7b29f}.light.read-live #auth12 .ed-field>span,.light.read-live #auth12 .ed-field>label{color:#536056}
+.read-live #auth12 input{min-height:50px;font-size:16px;border-radius:12px;background:#0f1411}
+.read-live #auth12 .auth-pass{display:flex;align-items:center;position:relative;min-width:0}
+.read-live #auth12 .auth-pass input{padding-right:91px}
+.read-live #auth12 .auth-pass button{position:absolute;right:4px;min-height:42px;font-size:12px;padding:6px 9px}
+.read-live #auth12 #liveLogin{min-height:52px;font-size:16px;margin-top:4px}
+.read-live #authStatus:empty{display:none}
+.light.read-live #auth12 .ed-block{background:#fff;border-color:#d7ded4;box-shadow:0 12px 32px #1720140a}
+.light.read-live #auth12 input{background:#f7f5f0;color:#0f1411}
+@media(max-width:600px){.read-live input,.read-live select,.read-live textarea{font-size:16px!important;max-width:100%}.read-live .shell{padding-inline:12px}}
+@media(max-width:350px){.read-live #auth12 .ed-block{padding:18px 14px}.read-live header{gap:7px}.read-live header b{font-size:18px;padding-left:8px}.read-live .nav a{font-size:10px}.read-live .tile .body{padding:8px}.read-live .tile .body b{overflow-wrap:anywhere}}
+/* Double-tap zoom is unnecessary on application surfaces; pinch remains available. */
+html:has(body.read-live),body.read-live{touch-action:manipulation}
+@media(pointer:coarse){.read-live input,.read-live select,.read-live textarea{font-size:16px!important;max-width:100%}}
