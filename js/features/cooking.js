@@ -1,8 +1,8 @@
-import {detailEscape,detailIcon,detailSheet} from './detail-ui.js?v=2.1.0';
-import {recipeYield} from '../domain/library.js?v=2.1.0';
-import {timerRemaining,newTimer,timerText,preferenceConflict} from '../domain/cooking.js?v=2.1.0';
-import {preferenceOverlap,samePreference} from '../domain/settings.js?v=2.1.0';
-import {setTheme} from '../app/theme.js?v=2.1.0';
+import {detailEscape,detailIcon,detailSheet} from './detail-ui.js?v=2.1.1';
+import {recipeYield} from '../domain/library.js?v=2.1.1';
+import {timerRemaining,newTimer,timerText,preferenceConflict} from '../domain/cooking.js?v=2.1.1';
+import {preferenceOverlap,samePreference} from '../domain/settings.js?v=2.1.1';
+import {setTheme} from '../app/theme.js?v=2.1.1';
 const ckPaths={x:'m6 6 12 12M18 6 6 18',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',check:'m5 12 4 4L19 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',play:'m8 5 12 7-12 7z',pause:'M9 5v14m6-14v14',reset:'M3 12a9 9 0 1 1 3 6M3 5v7h7',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',bell:'M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m8-5a4 4 0 0 1 0 8m2 2a4 4 0 0 1 3 4v1',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z',note:'M5 3h14v18H5zM8 8h8M8 12h8',list:'M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01',thermo:'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'};
 Object.assign(ckPaths,{taste:'M4 13c0 3 3.6 6 8 9 4.4-3 8-6 8-9 0-5-5.8-6-8-2-2.2-4-8-3-8 2Z',ingredient:'M12 22c0-6 0-11 5-16M12 16C4 16 2 10 3 5c6-1 10 3 10 9M14 11C13 4 17 2 22 2c1 6-2 10-8 11',failed:'M12 8v4m0 4h.01M10.3 3.8 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.8a2 2 0 0 0-3.4 0Z',person:'M20 21v-2a7 7 0 0 0-7-7h-2a7 7 0 0 0-7 7v2M12 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8',people:'M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2m20 0v-2a6 6 0 0 0-5-5.9M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m7-8a4 4 0 0 1 0 8',rare:'M4 7h16M7 12h10M10 17h4',exclude:'M5 5l14 14M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',context:'M4 7h16M4 17h16M8 3v8m8 2v8'});
 const ci=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ckPaths[n]||ckPaths.list}"/></svg>`;

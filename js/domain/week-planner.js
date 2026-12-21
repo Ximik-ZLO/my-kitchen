@@ -1,8 +1,8 @@
-import {readBookTrash} from './book-trash.js?v=2.1.0';
-import {sameRevision} from './revision.js?v=2.1.0';
+import {readBookTrash} from './book-trash.js?v=2.1.1';
+import {sameRevision} from './revision.js?v=2.1.1';
 // R16.3 — conservative client-side draft. PostgreSQL remains authoritative.
-import {menuDate,menuWeekStart,menuWeekDays,menuUses} from './menu.js?v=2.1.0';
-import {isCookingDay} from './calendar.js?v=2.1.0';
+import {menuDate,menuWeekStart,menuWeekDays,menuUses} from './menu.js?v=2.1.1';
+import {isCookingDay} from './calendar.js?v=2.1.1';
 const plannerArr=v=>Array.isArray(v)?v:[];
 const plannerClock=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 const plannerMins=v=>Number(v.slice(0,2))*60+Number(v.slice(3));

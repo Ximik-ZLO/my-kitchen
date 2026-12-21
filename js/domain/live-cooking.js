@@ -1,5 +1,5 @@
-import {advanceTimer,newTimer,timerRemaining} from './cooking.js?v=2.1.0';
-import {validPreferenceList,preferenceOverlap,samePreference} from './settings.js?v=2.1.0';
+import {advanceTimer,newTimer,timerRemaining} from './cooking.js?v=2.1.1';
+import {validPreferenceList,preferenceOverlap,samePreference} from './settings.js?v=2.1.1';
 export const emptyFeedback=()=>({rating:0,reasons:[],ingredients:[],tasteWho:[],note:''});
 const clone=x=>JSON.parse(JSON.stringify(x));
 const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;

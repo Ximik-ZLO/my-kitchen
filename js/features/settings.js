@@ -1,8 +1,8 @@
 const stIcons={back:'M19 12H5m7-7-7 7 7 7',right:'m9 18 6-6-6-6',people:'M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2m20 0v-2a6 6 0 0 0-4-5.7M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0m3-4a4 4 0 0 1 0 8',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z',device:'M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 12h2m16 0h2M3 7h18m-11-3h4',moon:'M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z',sound:'M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12',screen:'M4 3h16v14H4zM8 21h8m-4-4v4',backup:'M4 17v4h16v-4M12 3v14m-5-5 5 5 5-5',import:'M4 17v4h16v-4M12 17V3m-5 5 5-5 5 5',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',logout:'M10 17l5-5-5-5m5 5H3m11-9h7v18h-7',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-11v6m0-10h.01',check:'m5 12 4 4 10-10',edit:'m14 5 5 5M4 20l5-1L21 7l-5-5L4 14z',search:'M10 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm5-1 5 5'};
-import {detailEscape,detailEl,detailSheet} from './detail-ui.js?v=2.1.0';
-import {equipmentRegistry} from '../domain/equipment.js?v=2.1.0';
-import {normalize,dropInactiveFilters} from '../domain/catalog.js?v=2.1.0';
-import {settingsKey,validPreference,preferenceOverlap,preferenceView,preferencePeople,validateLocalBackup,writeLocalBatch,validMealHours} from '../domain/settings.js?v=2.1.0';
+import {detailEscape,detailEl,detailSheet} from './detail-ui.js?v=2.1.1';
+import {equipmentRegistry} from '../domain/equipment.js?v=2.1.1';
+import {normalize,dropInactiveFilters} from '../domain/catalog.js?v=2.1.1';
+import {settingsKey,validPreference,preferenceOverlap,preferenceView,preferencePeople,validateLocalBackup,writeLocalBatch,validMealHours} from '../domain/settings.js?v=2.1.1';
 const stSvg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${stIcons[n]||stIcons.info}"/></svg>`;
 const stModes={rare:'Предлагать реже',exclude:'Исключить',context:'Зависит от готовки'};
 export function renderSettings(root,{library,store,recipes,settings,catalogState,storage,theme,onTheme,onClose,onRecipe,onLogout,initialPage='root',menuProtectedIds=[]}){

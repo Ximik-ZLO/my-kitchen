@@ -1,4 +1,4 @@
-import {sameRevision} from './revision.js?v=2.1.0';
+import {sameRevision} from './revision.js?v=2.1.1';
 // Curated cooking suggestions, reviewed against the current recipe text,
 // not tested by cooking. Exact revision prevents stale advice after editing.
 // Local supplement contains only generic ingredient definitions, no user data.

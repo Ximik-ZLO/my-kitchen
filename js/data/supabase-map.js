@@ -1,6 +1,6 @@
-import {readBookTrash} from '../domain/book-trash.js?v=2.1.0';
-import {menuWeekStart} from '../domain/menu.js?v=2.1.0';
-import {safeRecipeId,safeStoragePath} from './supabase-read.js?v=2.1.0';
+import {readBookTrash} from '../domain/book-trash.js?v=2.1.1';
+import {menuWeekStart} from '../domain/menu.js?v=2.1.1';
+import {safeRecipeId,safeStoragePath} from './supabase-read.js?v=2.1.1';
 const txt=x=>typeof x==='string'?x:'';const arr=x=>Array.isArray(x)?x:[];const texts=x=>arr(x).filter(y=>typeof y==='string');const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
 const categories={breakfast:1,soups:2,main:3,sides:4,salads:5,baking:6,desserts:7,snacks:8,porridge:9,pasta:10,sauces:11,drinks:12,preserves:13,snack_meals:14,festive:15,lifehacks:0};
 // v2 currently has one category per recipe; no guessing secondary categories.

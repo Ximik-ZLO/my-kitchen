@@ -1,7 +1,7 @@
-import {categoryNames,blankFilters,normalize,publishedRecipes,createCatalogSearch,recipePage,filterCount,dropInactiveFilters} from '../domain/catalog.js?v=2.1.0';
-import {equipmentRegistry} from '../domain/equipment.js?v=2.1.0';
-import {catalogTemplate} from './catalog-template.js?v=2.1.0';
-import {icon} from '../app/icons.js?v=2.1.0';import {validRating} from '../domain/library.js?v=2.1.0';import {detailIcon} from './detail-ui.js?v=2.1.0';
+import {categoryNames,blankFilters,normalize,publishedRecipes,createCatalogSearch,recipePage,filterCount,dropInactiveFilters} from '../domain/catalog.js?v=2.1.1';
+import {equipmentRegistry} from '../domain/equipment.js?v=2.1.1';
+import {catalogTemplate} from './catalog-template.js?v=2.1.1';
+import {icon} from '../app/icons.js?v=2.1.1';import {validRating} from '../domain/library.js?v=2.1.1';import {detailIcon} from './detail-ui.js?v=2.1.1';
 const newEl=(tag,cls='',text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a};
 const cloneFilters=f=>({...f,equip:[...f.equip]});
 const sortOptions=[['default','По умолчанию','M4 5h16M4 12h16M4 19h16'],['time','По времени','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'],['rating','По оценке','m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z'],['title','По названию','M4 4v16m0-16 5 10 5-10v16M17 7h5m-5 5h5m-5 5h5']];

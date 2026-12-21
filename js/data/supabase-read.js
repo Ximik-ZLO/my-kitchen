@@ -1,8 +1,8 @@
-import {backupTables} from '../domain/family-backup.js?v=2.1.0';
-import {BOOK_TRASH_KEY,bookTrashChange} from '../domain/book-trash.js?v=2.1.0';
-import {sameRevision} from '../domain/revision.js?v=2.1.0';
-import {menuRpcArgs} from '../domain/live-menu-write.js?v=2.1.0';
-import {equipmentRegistry} from '../domain/equipment.js?v=2.1.0';
+import {backupTables} from '../domain/family-backup.js?v=2.1.1';
+import {BOOK_TRASH_KEY,bookTrashChange} from '../domain/book-trash.js?v=2.1.1';
+import {sameRevision} from '../domain/revision.js?v=2.1.1';
+import {menuRpcArgs} from '../domain/live-menu-write.js?v=2.1.1';
+import {equipmentRegistry} from '../domain/equipment.js?v=2.1.1';
 // R11: direct HTTPS Auth and read-only REST/Storage. No SDK/CDN, no database writes.
 export const KITCHEN_URL='https://aokvufnibsmowninxcge.supabase.co';
 export const KITCHEN_PUBLIC_KEY='sb_publishable_Mx0V04BkDKjP7p49IP9JPA_D3ivNfvl';

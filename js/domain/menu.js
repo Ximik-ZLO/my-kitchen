@@ -1,4 +1,4 @@
-import {isCookingDay} from './calendar.js?v=2.1.0';
+import {isCookingDay} from './calendar.js?v=2.1.1';
 const MENU_DAY=86400000;
 export function menuDate(date,offset=0){const t=Date.parse(date+'T00:00:00Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==date||!Number.isInteger(offset))throw new RangeError('Invalid menu date');return new Date(t+offset*MENU_DAY).toISOString().slice(0,10)}
 export function menuWeekStart(date){return menuDate(date,-((new Date(date+'T00:00:00Z').getUTCDay()+1)%7))}
